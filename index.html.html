@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmoud & Sara Wedding</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #faf8f5;
+      color: #4a4a4a;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+    }
+    
+    .header-section {
+      padding: 60px 20px;
+    }
+    
+    .sub-title {
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8c857b;
+    }
+    
+    .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 400;
+      margin: 20px 0;
+      color: #2c2c2c;
+    }
+    
+    .date-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 3px;
+    }
+    
+    .countdown-container {
+      margin: 50px 0;
+      padding: 20px;
+    }
+    
+    .countdown-title {
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .time-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .time-box span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-style: italic;
+    }
+    
+    .time-box label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-section">
+    <div class="sub-title">Together with their families</div>
+    <div class="names">
+      Mahmoud<br>&<br>Sara
+    </div>
+    <div class="sub-title">Invite you to celebrate the beginning of their</div>
+    <p style="font-family: 'Cormorant Garamond', serif; font-size: 24px;">forever ❤️</p>
+    <div class="date-text">06 . 09 . 2026</div>
+  </div>
+
+  <div class="countdown-container">
+    <div class="countdown-title">Counting every moment<br><strong>Until we say yes</strong></div>
+    
+    <div class="timer">
+      <div class="time-box"><span id="days">00</span><label>Days</label></div>
+      <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+      <div class="time-box"><span id="minutes">00</span><label>Minutes</label></div>
+      <div class="time-box"><span id="seconds">00</span><label>Seconds</label></div>
+    </div>
+  </div>
+
+  <script>
+    // تحديد تاريخ الزفاف: 6 سبتمبر 2026 الساعة 9:00 مساءً (21:00)
+    const targetDate = new Date("September 6, 2026 21:00:00").getTime();
+
+    const updateTimer = () => {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+      }
+    };
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+</body>
+</html>
